@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Heart Disease Prediction</h2>
+        <form action="/predict" method="POST">
+            <div class="form-group my-3">
+                <label for="age">Age</label>
+                <input type="number" class="form-control" id="age" name="age" required>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="sex">Sex</label>
+                <select class="form-control" id="sex" name="sex">
+                    <option value="0">Female</option>
+                    <option value="1">Male</option>
+                </select>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="cp">Chest Pain Type</label>
+                <select class="form-control" id="cp" name="cp">
+                    <option value="0">No difficulty</option>
+                    <option value="1">Little difficulty</option>
+                    <option value="2">Medium difficulty</option>
+                    <option value="3">Severe difficulty</option>
+                </select>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="trestbps">Resting Blood Pressure</label>
+                <input type="number" class="form-control" id="trestbps" name="trestbps" required>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="chol">Serum Cholesterol (mg/dl)</label>
+                <input type="number" class="form-control" id="chol" name="chol" required>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="fbs">Fasting Blood Sugar</label>
+                <select class="form-control" id="fbs" name="fbs">
+                    <option value="0">False</option>
+                    <option value="1">True</option>
+                </select>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="restecg">Resting Electrocardiographic Results</label>
+                <select class="form-control" id="restecg" name="restecg">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="thalach">Maximum Heart Rate Achieved</label>
+                <input type="number" class="form-control" id="thalach" name="thalach" required>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="exang">Exercise Induced Angina</label>
+                <select class="form-control" id="exang" name="exang">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="oldpeak">Oldpeak</label>
+                <input type="text" class="form-control" id="oldpeak" name="oldpeak" required>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="slope">Slope</label>
+                <select class="form-control" id="slope" name="slope">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="ca">Major Vessels</label>
+                <select class="form-control" id="ca" name="ca">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </div>
+
+            <div class="form-group my-3">
+                <label for="thal">Thalassemia</label>
+                <select class="form-control" id="thal" name="thal">
+                    <option value="1">Normal</option>
+                    <option value="2">Fixed defect</option>
+                    <option value="3">Reversible defect</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-3">Predict</button>
+        </form>
+    </div>
+    <script>
+        function sendPrediction() {
+            let data = {
+                age: document.getElementById("age").value,
+                sex: document.getElementById("sex").value,
+                cp: document.getElementById("cp").value,
+                trestbps: document.getElementById("trestbps").value,
+                chol: document.getElementById("chol").value,
+                fbs: document.getElementById("fbs").value,
+                restecg: document.getElementById("restecg").value,
+                thalach: document.getElementById("thalach").value,
+                exang: document.getElementById("exang").value,
+                oldpeak: document.getElementById("oldpeak").value,
+                slope: document.getElementById("slope").value,
+                ca: document.getElementById("ca").value,
+                thal: document.getElementById("thal").value
+            };
+    
+            fetch('/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify([data])  // Ensure the data is sent as an array
+            })
+            .then(response => response.json())
+            .then(result => document.getElementById("result").innerText = JSON.stringify(result, null, 2))
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+    
+</body>
+</html>

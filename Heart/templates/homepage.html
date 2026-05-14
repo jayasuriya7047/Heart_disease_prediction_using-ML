@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease prediction using machine learning</title>
+    <style>
+        /* General body styling */
+        body {
+            background-image: url(https://img.freepik.com/free-photo/copy-space-heart-shape-stethoscope_23-2148519790.jpg?t=st=1731578155~exp=1731581755~hmac=7208c1c0884091edea9893e7fbf7ada7acc9d5b3ed8b7e860e94ff59855bcdf6&w=740);
+            background-size: cover;
+            background-position: center;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: rgba(17, 2, 2, 0.7);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        /* Navbar title styling */
+        .navbar .title {
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            margin-right: auto;
+        }
+
+        /* Navbar link styling */
+        .navbar .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            transition: background-color 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .navbar a:hover {
+            background-color: #027e94;
+        }
+
+        /* Content section styling */
+        .content {
+            background-color: #197485d2;
+            color: #7ed2f3;
+            padding: 40px 30px;
+            border-radius: 10px;
+            margin: 80px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 1200px;
+            line-height: 1.6;
+        }
+
+        /* Section headers */
+        h2, h3 {
+            color: #91dbf8;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        /* Paragraph text styling */
+        p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            background-color: rgba(155, 247, 239, 0.603);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive design for smaller screens */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .content {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="title"> <a href="/">Heart Disease prediction using machine learning</a></div>
+    <div class="nav-links">
+        <a href="/heart">Heart Disease Prediction</a>
+    </div>
+</div>
+
+
+
+
+<center>
+    <div class="content">
+        <h2>Overview of Common Health Conditions</h2>
+
+        Heart disease is one of the leading causes of mortality worldwide, necessitating accurate
+        and early prediction to reduce its prevalence. Traditional diagnostic methods often involve
+        complex, invasive, and time-consuming procedures. Machine learning (ML) techniques offer a
+        powerful alternative by enabling data-driven predictions that can complement traditional
+        approaches.
+        This study focuses on the application of XGBoost (eXtreme Gradient Boosting), a
+        cutting-edge machine learning algorithm known for its efficiency and high performance on
+        structured datasets, to predict heart disease. The dataset includes critical clinical features such as
+        age, sex, chest pain type, resting blood pressure, cholesterol levels, fasting blood sugar,
+        maximum heart rate achieved, and other medical indicators.
+        Key preprocessing steps include handling missing values, normalizing numerical
+        features, and encoding categorical variables to prepare the data for model training. The XGBoost
+        model is trained using these features and optimized through techniques like cross-validation and
+        hyper parameter tuning to ensure robustness.
+        The results demonstrate that XGBoost provides a highly accurate and efficient solution
+        for heart disease prediction, outperforming many traditional machine learning methods. This
+        project highlights the potential of integrating advanced machine learning algorithms like
+        XGBoost into healthcare systems to facilitate early diagnosis, prioritize high-risk patients, and
+        support preventive healthcare initiatives, ultimately improving patient outcomes and reducing the
+        global burden of heart disease.
+    </div>
+</center>
+{% include "copyrights.html" %}
+
+</body>
+</html>
